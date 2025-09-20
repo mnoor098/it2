@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+    <link href="../css/toastr.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+    <link href="../css/fontawesome-free-7.0.1-web/css/all.css" rel="stylesheet">
+
+
+
+</head>
+<body class="login-page">
+     <header class="header">
+    <div class="logo">🍰 Sweet Dreams</div>
+    <nav class="navbar">
+    
+     <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item"><a class="nav-link " href="index.html">الصفحة الرئيسية</a></li>
+              <li class="nav-item"><a class="nav-link " href="conact.html">تواصل معانا </a></li>
+              <li class="nav-item"><a class="nav-link active" href="login.html">تسجيل دخول </a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html"> من نحن </a></li>
+              <li class="nav-item"><a class="nav-link" href="menu.html">قائمة الطعام</a></li>
+        
+            </ul>
+          </div>
+        </div>
+      </nav>
+    
+  </header>
+
+    <div class="login-wrapper">
+        <div class="login-box">
+            <div class="logo">
+                <h1>SweetTreats</h1>
+            </div>
+            <p class="welcome-text">تسجيل الدخول لحسابك للاستمتاع بأشهى الحلويات!</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="fa fa-user icon"></i>
+                    <input type="text" id="username" placeholder="اسم المستخدم" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa fa-lock icon"></i>
+                    <input type="password" id="password" placeholder="كلمة المرور" required maxlength="7">
+                </div>
+                <button type="submit" class="btn">دخول</button>
+            </form>
+            <p class="register-link">ليس لديك حساب؟ <a href="register.html">إنشاء حساب</a></p>
+            <div id="toast" class="toast"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // JS مقتصر على صفحة تسجيل الدخول فقط
+        if(document.body.classList.contains('login-page')) {
+            const form = document.getElementById('login-form');
+            const toast = document.getElementById('toast');
+
+            function showToast(message, success = true) {
+                toast.textContent = message;
+                toast.style.backgroundColor = success ? "#ff6b81" : "#ff4757"; 
+                toast.classList.add("show");
+                setTimeout(() => toast.classList.remove("show"), 3000);
+            }
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('username').value.trim();
+                const password = document.getElementById('password').value.trim();
+
+                if(username === "" || password === "") {
+                    showToast("الرجاء ملء جميع الحقول", false);
+                    return;
+                }
+
+                // AJAX وهمي لتسجيل الدخول
+                setTimeout(() => {
+                    showToast(`مرحباً، ${username}! تم تسجيل الدخول بنجاح`);
+                    form.reset();
+                }, 500);
+            });
+        }
+    </script>
+
+<!-- الفوتر -->
+  <footer class="footer">
+    <p>© 2025 Sweet Dreams. جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <script src="../js/jquery-3.7.1.min.js"></script>
+    <script src="../js/popper.min.js"></script>
+    <script src="../js/bootstrap.bundle.js"></script>
+    <script src="../js/toastr.min.js"></script>
+    <script src="../js/main.js"></script>
+
+</body>
+</html>
